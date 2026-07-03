@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro Estetico il Cigno</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f9f9f9;
+            color: #333;
+        }
+        
+        header {
+            background: white;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e0e0e0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo img {
+            height: 48px;
+            width: auto;
+        }
+        
+        .logo h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        
+        .header-contact {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .call-btn {
+            background: #d4af37;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .call-btn:hover {
+            background: #c99f2e;
+        }
+        
+        .hero {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+        }
+        
+        .hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .hero-overlay h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-overlay p {
+            font-size: 18px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+        
+        .info-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .info-section h3 {
+            font-size: 24px;
+            color: #1a1a1a;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .category {
+            font-size: 14px;
+            color: #d4af37;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .info-card {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #d4af37;
+        }
+        
+        .info-card h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 0.75rem;
+        }
+        
+        .info-card p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        .hours {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .hours-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .hours-item:last-child {
+            border-bottom: none;
+        }
+        
+        .hours-day {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .hours-time {
+            color: #d4af37;
+            font-weight: 600;
+        }
+        
+        .contact-section {
+            background: linear-gradient(135deg, #d4af37 0%, #e0c158 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .contact-section h3 {
+            font-size: 28px;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+        
+        .contact-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        .contact-btn {
+            background: white;
+            color: #d4af37;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .social-section {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .social-section a {
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+        }
+        
+        .social-section a:hover {
+            text-decoration: underline;
+        }
+        
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 2rem 1.5rem;
+            font-size: 14px;
+            border-top: 1px solid #333;
+        }
+        
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+        
+        .address {
+            font-size: 15px;
+            color: #d4af37;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .whatsapp-bubble {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 50;
+            text-decoration: none;
+            color: white;
+            font-size: 28px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .whatsapp-bubble:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-overlay h2 {
+                font-size: 24px;
+            }
+            
+            .hero-overlay p {
+                font-size: 14px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .logo h1 {
+                font-size: 16px;
+            }
+            
+            .contact-buttons {
+                flex-direction: column;
+            }
+            
+            .contact-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="https://i.imgur.com/SNSTrJk.png" alt="Logo Centro Estetico il Cigno">
+            <h1>Centro Estetico il Cigno</h1>
+        </div>
+        <div class="header-contact">
+            <a href="tel:3312956438" class="call-btn">
+                Chiama ora
+            </a>
+        </div>
+    </header>
+    
+    <div class="hero">
+        <img src="https://i.imgur.com/NIadkPL.png" alt="Centro Estetico il Cigno">
+        <div class="hero-overlay">
+            <h2>Bellezza e Benessere</h2>
+            <p>I tuoi servizi estetici di qualità a Bresso</p>
+        </div>
+    </div>
+    
+    <main>
+        <div class="info-section">
+            <div class="category">Chi Siamo</div>
+            <h3>Centro Estetico il Cigno</h3>
+            <p style="font-size: 16px; line-height: 1.7; color: #555; margin-bottom: 1rem;">
+                Beauty, cosmetic & personal care. Offriamo servizi estetici e di cura personale con professionalità e dedizione. Il nostro team è pronto a farvi sentire bellissimi.
+            </p>
+        </div>
+        
+        <div class="info-grid">
+            <div class="info-card">
+                <h4>Indirizzo</h4>
+                <p>
+                    Vicolo Isetta 18<br>
+                    Bresso (MI)
+                </p>
+            </div>
+            
+            <div class="info-card">
+                <h4>Telefono</h4>
+                <p>
+                    <a href="tel:026108948" style="color: #d4af37; text-decoration: none; font-weight: 600;">02 6108948</a><br>
+                    <a href="tel:3312956438" style="color: #d4af37; text-decoration: none; font-weight: 600;">331 2956438</a>
+                </p>
+            </div>
+            
+            <div class="info-card">
+                <h4>Orari di Apertura</h4>
+                <div class="hours">
+                    <div class="hours-item">
+                        <span class="hours-day">Lunedì</span>
+                        <span class="hours-time">9:30 - 12:30</span>
+                    </div>
+                    <div class="hours-item">
+                        <span class="hours-day">Martedì - Venerdì</span>
+                        <span class="hours-time">9:30 - 19:00</span>
+                    </div>
+                    <div class="hours-item">
+                        <span class="hours-day">Sabato</span>
+                        <span class="hours-time">9:00 - 12:30</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="contact-section">
+            <h3>Contattaci Ora</h3>
+            <div class="contact-buttons">
+                <a href="tel:3312956438" class="contact-btn">Chiama</a>
+                <a href="https://wa.me/393312956438" class="contact-btn">WhatsApp</a>
+                <a href="https://www.instagram.com/centro_estetico_il_cigno/" target="_blank" class="contact-btn">Instagram</a>
+            </div>
+        </div>
+        
+        <div class="social-section">
+            <p>Seguici sui social per i nostri ultimi servizi e novità</p>
+            <a href="https://www.instagram.com/centro_estetico_il_cigno/" target="_blank">
+                Visita il nostro Instagram
+            </a>
+        </div>
+    </main>
+    
+    <a href="https://wa.me/393312956438" class="whatsapp-bubble" title="Contattaci su WhatsApp"></a>
+    
+    <footer>
+        <p class="address">Vicolo Isetta 18, Bresso (MI)</p>
+        <p>Beauty, cosmetic & personal care</p>
+        <p style="margin-top: 1rem; color: #999;">© 2026 Centro Estetico il Cigno. Tutti i diritti riservati.</p>
+    </footer>
+</body>
+</html>
